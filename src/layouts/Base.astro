@@ -35,6 +35,17 @@ const person = {
     <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    {/* Cloudflare Web Analytics, cookieless. Only on the live host: Cloudflare rejects other origins,
+        which logs CORS errors on localhost and costs Lighthouse best-practices points. */}
+    <script is:inline define:vars={{ host: Astro.site!.hostname }}>
+      if (location.hostname === host) {
+        const s = document.createElement('script')
+        s.type = 'module'
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+        s.dataset.cfBeacon = '{"token": "d63bf74991c54b7ca977cad8bd654404"}'
+        document.head.append(s)
+      }
+    </script>
   </head>
   <body>
     <slot />

@@ -7,6 +7,10 @@ updates:
     groups:
       all:
         patterns: ['*']
+    ignore:
+      # @astrojs/check 0.9.x only accepts TypeScript 5 or 6 as a peer.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:

@@ -1,0 +1,62 @@
+---
+import { forms, topics } from './content'
+interface Props { kind: keyof typeof forms }
+const { kind } = Astro.props
+const waitlist = kind === 'beta'
+---
+<form action={forms[kind]} method="post" data-aperio-form>
+  <fieldset>
+    <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off" aria-label="Leave empty" />
+    <label>Email address<input name="email" type="email" autocomplete="email" required /></label>
+    {!waitlist && (
+      <>
+        <label>Topic
+          <select name="topic" required>
+            <option value="">Choose a topic</option>
+            {topics.map(topic => <option>{topic}</option>)}
+          </select>
+        </label>
+        <label>Message<textarea name="message" rows="5" maxlength="2000" required></textarea></label>
+      </>
+    )}
+    <button class="button" type="submit">{waitlist ? 'Join the waitlist' : 'Send enquiry'}</button>
+    <small>{!waitlist && 'Leave out passwords, tokens and article text. '}Formspree processes {waitlist ? 'your email' : 'enquiries'} in the US. <a href="/aperio/privacy/#forms">Privacy policy</a></small>
+  </fieldset>
+  <p role="status" aria-live="polite"></p>
+</form>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-aperio-form]')
+  if (form) {
+    const fields = form.querySelector('fieldset')!
+    const status = form.querySelector<HTMLElement>('[role=status]')!
+    const topic = form.querySelector<HTMLSelectElement>('[name=topic]')
+    if (topic) {
+      const selected = new URLSearchParams(location.search).get('topic')
+      if (selected && Array.from(topic.options).some(o => o.value === selected)) topic.value = selected
+    }
+    form.addEventListener('submit', async event => {
+      event.preventDefault()
+      if (fields.disabled || !form.hasAttribute('action')) return
+      const body = new FormData(form)
+      fields.disabled = true
+      status.textContent = 'Sending…'
+      const controller = new AbortController()
+      const timeout = setTimeout(() => controller.abort(), 15000)
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST', body, headers: { Accept: 'application/json' }, signal: controller.signal,
+        })
+        if (!response.ok) throw new Error()
+        if (response.status !== 204 && (await response.json()).ok === false) throw new Error()
+        form.reset()
+        fields.hidden = true
+        status.textContent = topic ? 'Thank you. Your enquiry was received.' : 'You’re on the waitlist. We’ll email you about the beta.'
+      } catch {
+        fields.disabled = false
+        status.textContent = 'We couldn’t confirm delivery. Your entries are still here. Please try again later.'
+      } finally {
+        clearTimeout(timeout)
+      }
+    })
+  }
+</script>

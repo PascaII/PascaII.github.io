@@ -1,0 +1,28 @@
+:root {
+  /* Colour: one brand colour, plus white and neutral greys. */
+  --aperio-brand: #133A41;          /* Ocean Depths, Pantone 3308 C. Logo front sheet, accents, primary buttons. */
+  --aperio-brand-hover: #0C2A30;    /* Pressed / hover state of brand surfaces. */
+  --aperio-brand-subtle: #E8EEEF;   /* Tinted backgrounds, selected rows. */
+  --aperio-on-brand: #FFFFFF;       /* Text and logo on brand surfaces (12.3:1). */
+  --aperio-paper: #FFFFFF;
+  --aperio-ink: #0E0E10;            /* Body text, logo back sheet and wordmark. */
+  --aperio-gray-600: #6E6E6E;       /* Secondary text (5.1:1 on white). */
+  --aperio-gray-300: #E3E3E3;       /* Borders, rules. */
+  --aperio-gray-100: #F2F2F2;       /* Quiet surfaces. */
+
+  /* Type: Schibsted Grotesk for everything, JetBrains Mono for small labels. */
+  --aperio-font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --aperio-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* weight size/line-height, letter-spacing */
+  --aperio-text-display: 700 48px/52px var(--aperio-font-sans);   --aperio-tracking-display: -0.025em;
+  --aperio-text-heading: 700 24px/30px var(--aperio-font-sans);   --aperio-tracking-heading: -0.01em;
+  --aperio-text-body:    400 16px/24px var(--aperio-font-sans);
+  --aperio-text-ui:      500 14px/20px var(--aperio-font-sans);
+  --aperio-text-label:   500 12px/18px var(--aperio-font-mono);   --aperio-tracking-label: 0.08em; /* uppercase */
+
+  /* Spacing (4 px grid) and radius. */
+  --aperio-space-1: 4px;  --aperio-space-2: 8px;  --aperio-space-3: 12px;
+  --aperio-space-4: 16px; --aperio-space-6: 24px; --aperio-space-8: 32px;
+  --aperio-radius-sm: 4px; --aperio-radius-md: 8px; --aperio-radius-lg: 12px;
+  --aperio-shadow: 0 4px 16px rgba(14, 14, 16, 0.18);
+}

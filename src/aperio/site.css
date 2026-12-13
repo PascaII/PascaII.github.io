@@ -1,0 +1,158 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url('/aperio/fonts/schibsted-grotesk-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url('/aperio/fonts/schibsted-grotesk-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url('/aperio/fonts/schibsted-grotesk-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url('/aperio/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html { color-scheme: light; background: var(--aperio-paper); color: var(--aperio-ink) }
+body { margin: 0; font: var(--aperio-text-body) }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0 }
+h1, h2 { font-weight: 400; line-height: 1.05; letter-spacing: -.045em; text-wrap: balance }
+h1 { font-size: clamp(2.7rem, 5.2vw, 4.65rem) }
+h2 { font-size: clamp(2.15rem, 4vw, 3.65rem) }
+p + p { margin-top: 1rem }
+a { color: var(--aperio-brand); text-underline-offset: .22em }
+a:hover, button:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+.skip { position: absolute; top: -10rem; background: var(--aperio-paper); padding: .75rem }
+.skip:focus { top: 1rem }
+img { display: block }
+button, summary { cursor: pointer }
+.label { font: var(--aperio-text-label); font-size: .8125rem; letter-spacing: var(--aperio-tracking-label); text-transform: uppercase }
+.wrap { width: min(90%, 80rem); margin-inline: auto }
+.ocean { background: var(--aperio-brand); color: var(--aperio-on-brand) }
+.ocean a { color: inherit }
+.bar, nav { display: flex; align-items: center; gap: 2.3rem; font: var(--aperio-text-ui) }
+.bar { justify-content: space-between; padding-block: 1.5rem; flex-wrap: wrap }
+.bar a { display: flex; align-items: center; min-height: 44px; text-decoration: none }
+.bar a:hover { text-decoration: underline }
+.opening { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; padding: clamp(2rem, 4vw, 4.5rem) 0 clamp(3rem, 6vw, 6rem) }
+
+.opening h1 { font-size: clamp(2.45rem, 4.45vw, 3.95rem) }
+.opening > div > p { margin: 2rem 0 1.25rem; font-size: clamp(1.08rem, 1.5vw, 1.35rem); line-height: 1.5; max-width: 38ch }
+.opening a[href="#beta"] { border: 1px solid; padding: .75rem 1rem; border-radius: var(--aperio-radius-sm); font-size: 1.1rem; display: inline-flex; gap: 1rem; align-items: center; font-weight: 500; min-height: 48px; text-decoration: none }
+.opening a[href="#beta"]:hover { background: var(--aperio-paper); color: var(--aperio-brand) }
+.opening a span { font-size: 1.5rem }
+#how { display: grid; grid-template-columns: 35% 1fr; gap: 8%; align-items: center; padding-block: clamp(4rem, 10vw, 10rem) }
+#how img { width: 72%; height: auto; justify-self: center }
+#how p { margin: 1.4rem 0 2.2rem; font-size: clamp(2.2rem, 4.25vw, 4rem); line-height: 1.07; letter-spacing: -.045em; max-width: 20ch; text-wrap: balance }
+ol { list-style: none; counter-reset: step; display: grid; gap: 1rem }
+ol li { display: flex; align-items: baseline; gap: 1.3rem; font-size: clamp(1.125rem, 1.55vw, 1.35rem); line-height: 1.45; counter-increment: step }
+ol li::before { content: counter(step); font-size: 2rem; min-width: 1ch; color: var(--aperio-brand) }
+#publications { text-align: center }
+#publications ul { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; margin: 2rem 0 1.5rem; border-block: 3px double }
+#publications li { display: grid; border-bottom: 1px solid var(--aperio-gray-300) }
+#publications li:nth-last-child(-n+3) { border-bottom: 0 }
+#publications li a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 8rem; gap: .8rem; padding: 1.5rem 8%; color: inherit;
+}
+#publications li a:hover { background: var(--aperio-gray-100) }
+@media (min-width: 691px) {
+  /* Three logos per row on six half columns, so a short last row can be centred. */
+  #publications ul { grid-template-columns: repeat(6, 1fr) }
+  #publications li { grid-column: span 2 }
+  /* A lone last logo sits in the middle; the border above it moves with it. */
+  #publications li:last-child:nth-child(3n+1) { grid-column: 3 / span 2 }
+  #publications li:nth-last-child(4):nth-child(3n+1) { border-bottom: 0 }
+  #publications li:nth-last-child(3):nth-child(3n+2) { border-bottom: 1px solid var(--aperio-gray-300) }
+  /* A last pair is centred too, under a full line. */
+  #publications li:nth-last-child(2):nth-child(3n+1) { grid-column: 2 / span 2 }
+  #publications li:nth-last-child(3):nth-child(3n) { border-bottom: 1px solid var(--aperio-gray-300) }
+}
+#publications img { display: block; width: 100%; height: 2.3rem; object-fit: contain; max-width: 17rem }
+#publications img[alt="Handelszeitung"] { height: 1.2rem; max-width: 14rem }
+#publications img[alt="Bilanz"] { height: 1.5rem }
+#publications img[alt="Tages-Anzeiger"], #publications img[alt="Finanz und Wirtschaft"] { height: 2.8rem }
+.questions, .prose { width: min(90%, 43rem); margin: clamp(5rem, 10vw, 10rem) auto }
+.questions h2 { margin-bottom: 2rem }
+details { border-bottom: 1px solid var(--aperio-gray-300) }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 56px; padding: 1.25rem 0; font-size: 1.12rem; font-weight: 500 }
+summary::-webkit-details-marker { display: none }
+summary::after { content: '+'; font-size: 1.6rem; font-weight: 400 }
+details[open] summary::after { content: '−' }
+details p { padding-bottom: 1.5rem; max-width: 60ch }
+.prose { margin-block: 4rem 6rem; line-height: 1.65 }
+.prose h1 { margin-bottom: 1.5rem; font-size: clamp(2.5rem, 5vw, 3.8rem) }
+.prose h2 { margin: 2.5rem 0 1rem; font: var(--aperio-text-heading); letter-spacing: -.02em }
+.prose h3 { margin-top: 1.5rem }
+.prose ul + p, .prose table + p { margin-top: 1rem }
+.prose ul { padding-left: 1.25rem }
+.prose table { width: 100%; margin-block: .5rem 1rem; border-collapse: collapse; font-size: .95rem; line-height: 1.45 }
+.prose th, .prose td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--aperio-gray-300); text-align: left; vertical-align: top }
+.prose form { margin-top: 1.5rem }
+fieldset { display: grid; gap: 1.25rem; min-width: 0; padding: 0; margin: 0; border: 0 }
+label { display: block; font-weight: 500 }
+input, select, textarea {
+  display: block; width: 100%; min-width: 0; padding: .7rem; margin: .4rem 0 0;
+  border: 1px solid var(--aperio-gray-600); border-radius: var(--aperio-radius-sm);
+  color: var(--aperio-ink); background: var(--aperio-paper); font: var(--aperio-text-body);
+}
+textarea { resize: vertical }
+small { font-size: .875rem }
+.button { justify-self: start; padding: .9rem 1.4rem; border: none; border-radius: var(--aperio-radius-sm); background: var(--aperio-brand); color: var(--aperio-on-brand); font: var(--aperio-text-ui) }
+.button:hover { text-decoration: underline; text-underline-offset: .2em }
+form [role=status]:not(:empty) { margin-top: 1rem; font-weight: 500 }
+#beta { padding-block: clamp(3rem, 7vw, 7rem) }
+#beta .wrap { max-width: 43rem }
+#beta p { margin-top: 1.25rem; font-size: 1.2rem; line-height: 1.5; max-width: 45ch }
+#beta form { margin: 2rem 0 }
+#beta fieldset { grid-template-columns: minmax(0, 1fr) auto; gap: .85rem; align-items: end }
+#beta small { grid-column: 1/-1 }
+#beta input { border-color: var(--aperio-paper) }
+#beta input:focus-visible { outline-color: var(--aperio-paper) }
+#beta .button { background: transparent; color: inherit; border: 1px solid; padding-block: .825rem }
+@media (min-width: 861px) {
+  :root { --bar-padding: 1.5rem }
+  header.ocean .bar { padding-block: var(--bar-padding) }
+  .opening {
+    /* The header contains 44px links plus padding on both sides. */
+    min-height: min(100svh - 44px - 2 * var(--bar-padding), 64rem);
+    padding-block: 1.5rem;
+  }
+  #how li { font-size: clamp(1.25rem, 1.55vw, 1.35rem) }
+}
+@media (min-width: 861px) and (max-height: 860px) {
+  :root { --bar-padding: .75rem }
+}
+@media (max-width: 860px) {
+  .opening { grid-template-columns: 1fr; max-width: 36rem; gap: 2rem }
+  .opening h1 { font-size: clamp(2.2rem, 8.6vw, 3.5rem); text-wrap: pretty }
+  .opening > div > p { margin: 1.2rem 0 1.25rem }
+  #how { grid-template-columns: 1fr; gap: 2.5rem; max-width: 36rem }
+  #how img { width: 34%; justify-self: start }
+}
+@media (max-width: 690px) {
+  .bar, nav { gap: 1.2rem }
+  .bar { padding-block: 1rem }
+  header nav a:nth-child(-n+2) { display: none }
+  footer nav { order: 1; width: 100% }
+  #publications ul { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  #publications li:last-child:nth-child(odd) { grid-column: 1 / -1; width: 50%; justify-self: center }
+  #publications li a { min-height: 5rem; padding-block: .8rem; gap: .25rem }
+  #publications li:nth-child(n) { border-bottom: 1px solid var(--aperio-gray-300) }
+  #publications li:last-child, #publications li:nth-last-child(2):nth-child(odd) { border-bottom: 0 }
+  .prose { margin-block: 3rem }
+  #beta fieldset { grid-template-columns: 1fr }
+  #beta .button { width: 100% }
+}

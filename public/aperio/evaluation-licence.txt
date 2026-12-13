@@ -1,0 +1,7 @@
+Aperio evaluation licence
+
+Pascal Bitterli grants each invited tester a personal, non-exclusive, non-transferable, revocable licence to install and use Aperio solely to evaluate it during their participation in the private beta. The licence takes effect when you accept it before installation and receive access. It is the separate end-user licence for the Chrome Web Store listing and replaces Google's standard licence terms.
+
+You may not redistribute, sell or sublicense the extension, or share installation files or your invitation. You may not modify the extension or bypass its expiry or other limits. You may not reverse engineer or decompile it, except where the law allows this despite a contractual ban. You may share the public waitlist page.
+
+The licence ends when you leave, when Pascal revokes your access or when the beta ends. You must then remove all installed copies. The licence covers the extension only and gives no rights to Swissdox or publisher content.

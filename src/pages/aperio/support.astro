@@ -1,0 +1,35 @@
+---
+import AperioLayout from '../../layouts/AperioLayout.astro'
+import Contact from '../../aperio/Contact.astro'
+---
+<AperioLayout title="Support and contact · Aperio" description="Get help with Swissdox access, missing articles and incorrect matches. Contact Pascal about Aperio, privacy or an institutional pilot.">
+  <h1>Support</h1>
+  <p>Check your connection in Chrome’s Extensions menu or <a href="#contact">contact Pascal</a> directly.</p>
+  <h2>Connecting to Swissdox</h2>
+  <details>
+    <summary>My session expired</summary>
+    <p>Choose <strong>Open Swissdox</strong> in Aperio and sign in again. Return to the article. If it hasn’t loaded, reload the page.</p>
+  </details>
+  <details>
+    <summary>My institution isn’t recognised</summary>
+    <p>Connect to the university or library network and check whether <a href="https://essentials.swissdox.ch/">Swissdox Essentials</a> shows your institution. If it doesn’t, ask your library about access. A personal login takes priority. After disconnecting, choose <strong>Sign in</strong> to resume.</p>
+  </details>
+  <h2>Reading articles</h2>
+  <details>
+    <summary>Nothing appears or the article is missing</summary>
+    <p>Check the <a href="/aperio/#publications">supported sites</a> and make sure Aperio is enabled. Free articles stay unchanged. In Ask first mode, choose <strong>Load full text</strong>. Newly published stories may take time to appear. Try <strong>Search again</strong> later.</p>
+  </details>
+  <details>
+    <summary>The text doesn’t match the article</summary>
+    <p>Choose <strong>Original</strong> in the popup to restore the page. Check for a print edition note. Use <strong>Show matches</strong> if available, or search again. Loading another document uses another view. To report a mismatch, give the publication, date and a short description of the difference below.</p>
+  </details>
+  <details>
+    <summary>How do I pause, disconnect or remove Aperio?</summary>
+    <p>Use the site switch in the popup or pause everywhere in Settings. Choose <strong>Disconnect</strong> to clear Aperio’s credentials and cached articles and restore open pages. Your Swissdox website login remains active. To uninstall, open Chrome’s Extensions menu, manage Aperio and choose <strong>Remove from Chrome</strong>.</p>
+  </details>
+  <section id="contact">
+    <h2>Contact Pascal</h2>
+    <p>Send feedback, report a problem, suggest a publication, discuss a library or university pilot, or request access to or deletion of your data. You can use this page after uninstalling Aperio.</p>
+    <Contact kind="support" />
+  </section>
+</AperioLayout>

@@ -1,0 +1,59 @@
+---
+import Analytics from '../components/Analytics.astro'
+import '../aperio/tokens.css'
+import '../aperio/site.css'
+
+interface Props { title: string; description: string; landing?: boolean }
+const { title, description, landing } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site)
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {[400, 500, 700].map(weight => (
+      <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous"
+        href={`/aperio/fonts/schibsted-grotesk-latin-${weight}-normal.woff2`} />
+    ))}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/aperio/icon-32.png" type="image/png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/aperio/share.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Analytics />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class:list={{ ocean: landing }}>
+      <div class="bar wrap">
+        <a href="/aperio/" aria-label="Aperio home">
+          <img src={landing ? "/aperio/aperio-lockup-horizontal-white.svg" : "/aperio/aperio-lockup-horizontal-color.svg"} width="122" height="32" alt="Aperio" />
+        </a>
+        <nav aria-label="Main">
+          <a href="/aperio/#how">How it works</a>
+          <a href="/aperio/#publications">Publications</a>
+          <a href="/aperio/support/">Support</a>
+          <a href="/aperio/#beta">Waitlist</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class:list={{ prose: !landing }}><slot /></main>
+    <footer class="bar wrap">
+      <a href="/aperio/">
+        <img src="/aperio/aperio-lockup-horizontal-color.svg" width="84" height="22" alt="Aperio" />
+      </a>
+      <nav aria-label="Footer">
+        <a href="/aperio/privacy/">Privacy</a>
+        <a href="/aperio/terms/">Terms</a>
+        <a href="/aperio/support/">Support</a>
+      </nav>
+      <a href="/">By Pascal Bitterli</a>
+    </footer>
+  </body>
+</html>

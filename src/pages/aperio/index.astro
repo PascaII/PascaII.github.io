@@ -1,0 +1,62 @@
+---
+import AperioLayout from '../../layouts/AperioLayout.astro'
+import Demo from '../../aperio/Demo.astro'
+import Contact from '../../aperio/Contact.astro'
+import { publications, questions } from '../../aperio/content'
+---
+<AperioLayout landing title="Aperio · Swissdox in your newspaper"
+  description="Read matching Swissdox Essentials articles directly on twelve Swiss news sites with Aperio, an independent Chrome extension.">
+  <section class="ocean">
+    <div class="opening wrap">
+      <div>
+        <h1>Swiss newspapers, opened with your Swissdox access.</h1>
+        <p>When you reach a paywall, Aperio uses your Swissdox Essentials access to find the article and display it right there.</p>
+        <a href="#beta">Join the beta waitlist <span aria-hidden="true">↓</span></a>
+      </div>
+      <Demo />
+    </div>
+  </section>
+
+  <section id="how" class="wrap">
+    <img src="/aperio/aperio-mark-color.svg" width="212" height="240" alt="" />
+    <div>
+      <h2 class="label">How it works</h2>
+      <p>One Chrome extension for twelve Swiss news sites.</p>
+      <ol>
+        <li>Sign in to Swissdox or connect through your institution.</li>
+        <li>Open an article. Aperio searches when it sees a paywall.</li>
+        <li>Read the match or choose between similar articles.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="publications" class="wrap">
+    <h2 class="label">Supported publications</h2>
+    <ul>
+      {publications.map(([name, domain]) => (
+        <li>
+          <a href={'https://' + domain + '/'}>
+            {domain === 'bilanz.ch' && <img src="/aperio/publications/handelszeitung.svg" alt="Handelszeitung" />}
+            <img src={'/aperio/publications/' + domain.split('.')[0] + '.svg'} alt={domain === 'bilanz.ch' ? 'Bilanz' : name} />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p><small>Not affiliated with the publishers.</small></p>
+    <a href="/aperio/support/?topic=Suggest%20a%20publication#contact">Suggest a publication</a>
+  </section>
+
+  <section class="questions">
+    <h2>Reader questions</h2>
+    {questions.map(([title, body]) => <details><summary>{title}</summary><p>{body}</p></details>)}
+  </section>
+
+  <section class="ocean" id="beta">
+    <div class="wrap">
+      <h2>Private beta</h2>
+      <p>Join the waitlist for early access. Invitations will be sent in batches when the private beta opens.</p>
+      <Contact kind="beta" />
+      <a href="/aperio/support/?topic=Institutional%20pilot#contact">Discuss a library or university pilot</a>
+    </div>
+  </section>
+</AperioLayout>

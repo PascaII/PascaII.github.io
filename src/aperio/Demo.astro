@@ -1,0 +1,155 @@
+<figure id="demo" lang="de-CH" aria-label="Fiktiver Zeitungsartikel">
+  <article>
+    <div class="masthead">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20" /></svg>
+      <img src="/aperio/demo/neue-alpenzeitung.svg" alt="Neue Alpenzeitung" width="14507" height="1937" />
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5" /><path d="m16 16 6 6" /></svg>
+    </div>
+    <div class="dateline"><strong>Schweiz</strong><span lang="en">Example</span></div>
+    <h2>Der letzte Zug fährt wieder nach Mitternacht</h2>
+    <p class="lead">Das Albulatal bekommt einen Nachtzug nach Chur.</p>
+    <p class="byline"><strong>Lea Caduff, Filisur</strong> <time datetime="2026-12-12">12.12.2026</time></p>
+    <div class="photo">
+      <img src="/aperio/demo/landwasser-640.avif"
+        srcset="/aperio/demo/landwasser-640.avif 640w, /aperio/demo/landwasser-1120.avif 1120w"
+        sizes="(max-width: 640px) 82vw, (max-width: 860px) 32rem, (max-width: 1420px) 37vw, 33rem"
+        width="1120" height="747" fetchpriority="high"
+        alt="Der Glacier Express auf dem Landwasserviadukt vor verschneiten Berggipfeln." />
+      <small>Foto: <a href="https://commons.wikimedia.org/wiki/File:RhB_Ge_4-4_II_614_Glacier_Express_on_Landwasser_Viaduct.jpg">David Gubler</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Ausschnitt</small>
+    </div>
+    <div class="sheets">
+      <div id="original">
+        <strong>Dieser Artikel ist Abonnenten vorbehalten.</strong>
+        <span>Mit einem Abo lesen Sie den ganzen Beitrag.</span>
+      </div>
+      <div id="full">
+        <div class="note"><img src="/aperio/aperio-mark-color.svg" alt="" width="14" height="16" /><span>Volltext aus Swissdox</span></div>
+        <p>Im Bahnhofbuffet von Filisur hängt der neue Fahrplan schon an der Küchentür. Der letzte Zug nach Chur fährt um 0.12 Uhr.</p>
+        <p>«Jetzt kann ich das Auto stehen lassen», sagt der Koch.</p>
+      </div>
+    </div>
+    <div class="controls" hidden>
+      <span role="status" aria-live="polite"></span>
+      <div class="segmented compact" role="radiogroup" aria-label="Angezeigte Version">
+        <button type="button" role="radio" aria-checked="true" data-key="v-full-text" tabindex="0">Volltext</button>
+        <button type="button" role="radio" aria-checked="false" data-key="v-original" tabindex="-1">Original</button>
+      </div>
+    </div>
+  </article>
+</figure>
+<script>
+  const demo = document.querySelector<HTMLElement>('#demo')!
+  const original = demo.querySelector<HTMLElement>('#original')!
+  const full = demo.querySelector<HTMLElement>('#full')!
+  const versions = demo.querySelectorAll<HTMLButtonElement>('[role=radio]')
+  const status = demo.querySelector<HTMLElement>('[role=status]')!
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let timer: number | undefined
+  let observer: IntersectionObserver | undefined
+
+  function display(state: 'original' | 'searching' | 'full') {
+    observer?.disconnect()
+    clearTimeout(timer)
+    const reading = state === 'full'
+    original.hidden = reading
+    full.style.visibility = reading ? 'visible' : 'hidden'
+    versions.forEach(button => {
+      const selected = (button.dataset.key === 'v-full-text') === reading
+      button.setAttribute('aria-checked', String(selected))
+      button.tabIndex = selected ? 0 : -1
+    })
+    status.textContent = {
+      original: 'Originalansicht',
+      searching: 'Suche in Swissdox …',
+      full: 'Volltext geladen',
+    }[state]
+  }
+
+  versions.forEach((button, index) => {
+    button.onclick = () => display(index === 0 ? 'full' : 'original')
+    button.onkeydown = event => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return
+      event.preventDefault()
+      const next = versions[1 - index]
+      next.click()
+      next.focus()
+    }
+  })
+
+  demo.querySelector<HTMLElement>('.controls')!.hidden = false
+  demo.classList.add('interactive')
+  // A short phone screen can hide the example until the reader scrolls.
+  if (reduced.matches || !('IntersectionObserver' in window)) {
+    display('full')
+  } else {
+    display('original')
+    observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.55) return
+      display('searching')
+      timer = window.setTimeout(() => display('full'), 1250)
+    }, { threshold: 0.55 })
+    observer.observe(original)
+  }
+</script>
+<style>
+  figure { margin: 0; min-width: 0; container-type: inline-size }
+  article {
+    background: var(--aperio-paper);
+    color: var(--aperio-ink);
+    padding: 0 6% .65rem;
+    font: 1rem/1.38 Georgia, serif;
+  }
+  .masthead, .dateline, .byline { display: flex; align-items: center; justify-content: space-between }
+  .masthead { padding: 3% 0; border-bottom: 1px solid }
+  .masthead img { width: 67%; max-width: 21rem; height: auto }
+  .masthead svg { width: clamp(16px, 4cqi, 21px); stroke: currentColor; fill: none; stroke-width: 1.6 }
+  .dateline, .byline, .photo small { font: 400 .75rem/1.4 var(--aperio-font-sans) }
+  .dateline { padding-block: .65rem .45rem }
+  .dateline strong { font-size: .88rem }
+  .dateline span, time, .photo small { color: var(--aperio-gray-600) }
+  h2 { font: 700 clamp(1.55rem, 6.7cqi, 2.45rem)/1.05 Georgia, serif; letter-spacing: -.035em; text-wrap: balance }
+  .lead { margin-top: .55rem; font-size: clamp(1rem, 3.45cqi, 1.2rem); line-height: 1.3 }
+  .byline { margin-block: .8rem; justify-content: flex-start; gap: .8rem }
+  .photo img { width: 100%; height: auto; aspect-ratio: 2.6; object-fit: cover; object-position: 50% 78% }
+  .photo small { display: block; text-align: right; margin-top: .2rem }
+  .photo small a { display: inline; min-height: 0; color: inherit; font-weight: inherit; text-underline-offset: .15em }
+  .sheets { margin: .8rem 0; overflow: hidden }
+  .interactive .sheets { display: grid }
+  .sheets > div { grid-area: 1 / 1 }
+  #original { z-index: 1; display: grid; align-content: center; gap: .5rem; text-align: center; padding: .75rem; border-top: 2px solid; background: var(--aperio-gray-100); font: var(--aperio-text-ui) }
+  #original strong { font: bold 1.25rem/1.1 Georgia, serif; text-wrap: balance }
+  #full p + p { margin-top: .45rem }
+  .note, .controls { display: flex; align-items: center; gap: .5rem; border-top: 1px solid var(--aperio-gray-300) }
+  .note { color: var(--aperio-gray-600); padding-top: .6rem; margin-bottom: .5rem; font: var(--aperio-text-label); text-transform: uppercase; letter-spacing: var(--aperio-tracking-label) }
+  .controls { padding-top: .65rem; font: var(--aperio-text-ui); justify-content: space-between }
+  .controls [role=status] { flex: 1; min-height: 2.5rem; display: grid; align-items: center; color: var(--aperio-gray-600); font-size: .8125rem }
+  .segmented { display: flex; border: 1px solid var(--aperio-gray-300); border-radius: var(--aperio-radius-md); overflow: hidden }
+  button { background: var(--aperio-paper); color: inherit; border: 0; font: inherit; padding: 5px .75rem; min-height: 44px }
+  button:hover { background: var(--aperio-gray-100) }
+  button[aria-checked=true] { background: var(--aperio-brand); color: var(--aperio-on-brand) }
+  button:focus-visible { outline-offset: -4px; outline-width: 2px }
+  @media (min-width: 861px) and (max-height: 860px) {
+    .masthead { padding-block: .6rem }
+    .dateline { padding-block: .4rem .25rem }
+    .byline, .sheets { margin-block: .5rem }
+    .photo img { max-height: 21vh }
+  }
+  @media (max-width: 1050px) {
+    .controls { flex-direction: column; align-items: stretch; gap: .3rem }
+    .controls [role=status] { min-height: 1.5rem }
+    button { flex: 1 }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .interactive #original {
+      transform-origin: right top;
+      /* Keep allow-discrete in the shorthand so production CSS cannot reset it. */
+      transition: transform .58s cubic-bezier(.65,0,.3,1), display .58s allow-discrete;
+    }
+    .interactive #original[hidden] { transform: translateY(-105%) rotate(21deg) }
+  }
+  @container (max-width: 390px) {
+    article { padding-inline: 5% }
+    .masthead { padding-block: .85rem }
+    .photo img { aspect-ratio: 2.25; object-position: 50% 55% }
+  }
+</style>

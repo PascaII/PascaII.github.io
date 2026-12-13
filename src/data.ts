@@ -53,6 +53,14 @@ const gh = (repo: string) => `https://github.com/PascaII/${repo}`
 export const projects = [
   {
     when: '2026',
+    name: 'Aperio',
+    href: '/aperio/',
+    blurb: 'Finds matching articles through the reader’s Swissdox Essentials access and displays the text on Swiss newspaper websites.',
+    stack: ['TypeScript', 'Chrome Extensions'],
+    featured: false,
+  },
+  {
+    when: '2026',
     name: 'Local Image Forge',
     href: gh('local-image-forge'),
     blurb: 'Runs the 33 GB Qwen Image 2.1 model on a 16 GB consumer GPU with BF16 weights and block-level CPU offloading. Built-in profiling shows the limit is PCIe bandwidth, not compute.',

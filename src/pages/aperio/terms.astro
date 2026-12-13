@@ -1,0 +1,55 @@
+---
+import AperioLayout from '../../layouts/AperioLayout.astro'
+import licence from '../../../public/aperio/evaluation-licence.txt?raw'
+import { effectiveDate } from '../../aperio/content'
+const [heading, ...paragraphs] = licence.trim().split(/\r?\n\r?\n/)
+---
+<AperioLayout title="Private beta terms · Aperio" description="Eligibility, permitted use, document views, liability, the evaluation licence and how the Aperio private beta ends.">
+  <h1>Private beta terms</h1>
+  <p class="label">Effective {effectiveDate} · Version 2</p>
+  <p>These terms are an agreement between you and Pascal Bitterli, Zurich, Switzerland. They cover the Aperio waitlist, the private beta and the <a href="#licence">evaluation licence</a> below. You accept them when you confirm them before installing Aperio.</p>
+
+  <h2>About Aperio</h2>
+  <p>Aperio is an independent Chrome extension. It is not affiliated with, endorsed by or sponsored by Swissdox AG or any participating publisher. You are responsible for ensuring that your use of Aperio complies with your Swissdox subscription and any applicable institutional policies.</p>
+  <p>Swissdox and publisher names and trademarks belong to their respective owners and are used only to describe compatibility.</p>
+
+  <h2>The beta</h2>
+  <p>The private beta is a free, time-limited evaluation for a small group of invited testers. Pascal will announce the end date by email at least 14 days in advance. He may extend the evaluation with a new build.</p>
+  <p>When the evaluation ends, the extension stops signing in to Swissdox, searching and changing news pages. The toolbar popup remains available for status, feedback and next steps. Your local data stays untouched until you remove the extension.</p>
+  <p>Aperio may later be offered under a paid licence, or not at all. You will be told before the beta ends. You will never be charged unless you sign up for a paid offer.</p>
+
+  <h2>Who can join</h2>
+  <p>You must be at least 18, use Google Chrome on a desktop computer and have authorised access to Swissdox Essentials through your own account or a participating institution. Check that your Swissdox agreement and your institution’s rules allow your intended use, including automated searches and reading articles on the newspaper page. Aperio uses only the access you already have; it does not grant or verify access rights.</p>
+  <p>Joining the waitlist does not guarantee an invitation. The private beta will be distributed exclusively through the Chrome Web Store. Invitations are subject to availability, applicable licensing requirements and successful Store review.</p>
+  <p>To install Aperio from the private listing, use the Google Account you were invited with.</p>
+
+  <h2>Using articles</h2>
+  <p>Use Aperio only for your own permitted reading. Swissdox, institutional and publisher terms continue to apply, and you are responsible for following them. Aperio gives you no rights to any article. Do not share credentials, collect articles in bulk or redistribute article text.</p>
+
+  <h2>Document views and costs</h2>
+  <p>Every full-text request counts as a Swissdox document view, including automatic ones. Choose <strong>Ask first</strong> in Settings to decide before each search. The beta does not pay for or refund your Swissdox access or document views.</p>
+
+  <h2>No warranty</h2>
+  <p>Aperio is pre-release software provided “as is”. Matches can be missing, delayed or wrong, and a print edition can differ from the online article. Check the source before relying on a passage; select <strong>Original</strong> to restore the newspaper page. Pascal may change, suspend or remove features and supported publications at any time.</p>
+
+  <h2>Liability</h2>
+  <p>Aperio is provided free of charge. To the extent permitted by law, Pascal is not liable for damage arising from the beta, including used document views, incorrect or missing matches, lost data or interruptions. Liability for intentional or grossly negligent conduct, for personal injury and under mandatory law remains unaffected.</p>
+
+  <h2>Feedback</h2>
+  <p>Feedback is welcome and voluntary. Pascal may use it to improve Aperio without paying or crediting you. He will quote you publicly only with your permission. Do not include article text, passwords or tokens in feedback.</p>
+
+  <h2>Leaving the beta</h2>
+  <p>You can leave at any time. Pascal may end your participation, for example if these terms are breached. When participation ends, disconnect Aperio and remove it from Chrome. Use <a href="/aperio/support/#contact">support</a> to request removal from the tester list or report a problem. See the <a href="/aperio/privacy/">privacy policy</a> for retention and deletion.</p>
+
+  <h2>Changes to these terms</h2>
+  <p>Pascal will email testers at least 14 days before material changes take effect. If you do not agree, you can leave the beta. If you keep using Aperio after that date, the new terms apply.</p>
+
+  <h2>Law and courts</h2>
+  <p>These terms are governed by Swiss law. Courts in Zurich have jurisdiction. If you act as a consumer, you may also sue at your place of residence, and the mandatory consumer protection of the country where you live still applies.</p>
+
+  <section id="licence">
+    <h2>{heading}</h2>
+    {paragraphs.map(text => <p>{text}</p>)}
+    <p><a href="/aperio/evaluation-licence.txt" download>Download the evaluation licence (TXT)</a></p>
+  </section>
+</AperioLayout>

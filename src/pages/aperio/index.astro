@@ -1,4 +1,7 @@
 ---
+import { checkout } from '../../aperio/contributions'
+import Heart from '../../aperio/Heart.astro'
+import Updates from '../../aperio/Updates.astro'
 import AperioLayout from '../../layouts/AperioLayout.astro'
 import Demo from '../../aperio/Demo.astro'
 import Contact from '../../aperio/Contact.astro'
@@ -9,8 +12,8 @@ import { publications, questions } from '../../aperio/content'
   <section class="ocean">
     <div class="opening wrap">
       <div>
-        <h1>Swiss newspapers, opened with your Swissdox access.</h1>
-        <p>When you reach a paywall, Aperio uses your Swissdox Essentials access to find the article and display it right there.</p>
+        <h1>Read the Swissdox edition on the newspaper page.</h1>
+        <p>Aperio matches the article you’re reading with a copy available through your Swissdox Essentials account or institution.</p>
         <a href="#beta">Join the beta waitlist <span aria-hidden="true">↓</span></a>
       </div>
       <Demo />
@@ -24,8 +27,8 @@ import { publications, questions } from '../../aperio/content'
       <p>One Chrome extension for twelve Swiss news sites.</p>
       <ol>
         <li>Sign in to Swissdox or connect through your institution.</li>
-        <li>Open an article. Aperio searches when it sees a paywall.</li>
-        <li>Read the match or choose between similar articles.</li>
+        <li>Activate Aperio in the toolbar. At a paywall, Aperio searches Swissdox automatically unless you choose Ask first.</li>
+        <li>Read the archive copy on the page. Each full-text request counts as one Swissdox document view.</li>
       </ol>
     </div>
   </section>
@@ -49,7 +52,22 @@ import { publications, questions } from '../../aperio/content'
   <section class="questions">
     <h2>Reader questions</h2>
     {questions.map(([title, body]) => <details><summary>{title}</summary><p>{body}</p></details>)}
+    {checkout && <details>
+      <summary>Do I need to pay to join?</summary>
+      <p>No. The beta is free. An optional tip won’t change your invitation, access or Swissdox document costs.</p>
+    </details>}
   </section>
+
+  {checkout && <section id="contribute" class="giving wrap">
+    <div>
+      <p class="label">Independent development</p>
+      <h2>Help keep Aperio running</h2>
+      <p>When a newspaper changes its website, I update Aperio so you can keep reading. If Aperio has helped you, a one-time tip helps me keep up with those changes.</p>
+      <a class="button ghost cta" href="/aperio/contribute/"><Heart /> Leave a tip</a>
+      <p class="fine">One payment · Entirely optional</p>
+    </div>
+    <Updates heading="Recent updates" />
+  </section>}
 
   <section class="ocean" id="beta">
     <div class="wrap">

@@ -1,10 +1,11 @@
 ---
+import { checkout } from '../aperio/contributions'
 import Analytics from '../components/Analytics.astro'
 import '../aperio/tokens.css'
 import '../aperio/site.css'
 
-interface Props { title: string; description: string; landing?: boolean }
-const { title, description, landing } = Astro.props
+interface Props { title: string; description: string; landing?: boolean; noindex?: boolean; wide?: boolean }
+const { title, description, landing, noindex, wide } = Astro.props
 const canonical = new URL(Astro.url.pathname, Astro.site)
 ---
 <!doctype html>
@@ -19,6 +20,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/aperio/icon-32.png" type="image/png" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -43,14 +45,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
         </nav>
       </div>
     </header>
-    <main id="main" class:list={{ prose: !landing }}><slot /></main>
+    <main id="main" class:list={{ prose: !landing && !wide, wide }}><slot /></main>
     <footer class="bar wrap">
       <a href="/aperio/">
         <img src="/aperio/aperio-lockup-horizontal-color.svg" width="84" height="22" alt="Aperio" />
       </a>
       <nav aria-label="Footer">
+        {checkout && <a href="/aperio/contribute/">Leave a tip</a>}
         <a href="/aperio/privacy/">Privacy</a>
         <a href="/aperio/terms/">Terms</a>
+        <a href="/aperio/terms/#operator">Imprint</a>
         <a href="/aperio/support/">Support</a>
       </nav>
       <a href="/">By Pascal Bitterli</a>

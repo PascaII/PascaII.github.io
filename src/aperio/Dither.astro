@@ -1,0 +1,84 @@
+---
+// A one-colour dithered image that prints itself in dots on load, darkest areas first.
+// `src` is a small grayscale tone map made from a photo; it is dithered at the size shown.
+// Decorative: without JS the space stays empty.
+interface Props { src: string; ratio: number }
+const { src, ratio } = Astro.props
+---
+<canvas class="dither" data-src={src} style={`aspect-ratio: ${ratio}`} aria-hidden="true"></canvas>
+
+<script>
+  const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  for (const canvas of document.querySelectorAll<HTMLCanvasElement>('canvas.dither')) {
+    const img = new Image()
+    img.src = canvas.dataset.src!
+    img.decode().then(() => start(canvas, img))
+  }
+
+  // CSS px per dot: big enough to read as print, not as grey; finer on small screens so the subject survives.
+  const dotSize = (width: number) => Math.min(3.2, Math.max(2.2, width / 180))
+
+  function start(canvas: HTMLCanvasElement, img: HTMLImageElement) {
+    const ctx = canvas.getContext('2d')!
+    let dots: { x: number; y: number }[] = [], cols = 0, progress = motion ? 0 : 1, drawn = 0
+
+    // Re-dither at the size shown, so the dot size stays the same on every screen.
+    const fit = () => {
+      if (!canvas.clientWidth) return
+      const dpr = devicePixelRatio || 1
+      cols = Math.round(canvas.clientWidth / dotSize(canvas.clientWidth))
+      const rows = Math.round(cols * img.naturalHeight / img.naturalWidth)
+      canvas.width = Math.round(canvas.clientWidth * dpr)
+      canvas.height = Math.round(canvas.width * rows / cols)
+      dots = dither(img, cols, rows)
+      drawn = 0
+      draw()
+    }
+
+    const draw = () => {
+      const upto = Math.round(dots.length * progress)
+      const cell = canvas.width / cols, size = Math.max(1, cell * .78)
+      ctx.fillStyle = getComputedStyle(canvas).color
+      for (let i = drawn; i < upto; i++) ctx.fillRect(dots[i].x * cell, dots[i].y * cell, size, size)
+      drawn = Math.max(drawn, upto)
+    }
+
+    new ResizeObserver(fit).observe(canvas)
+    if (!motion) return
+    const t0 = performance.now(), duration = 1800
+    const tick = (now: number) => {
+      // rAF timestamps can predate t0, so clamp at 0 too.
+      const p = Math.min(Math.max((now - t0) / duration, 0), 1)
+      progress = 1 - (1 - p) ** 3
+      draw()
+      if (p < 1) requestAnimationFrame(tick)
+    }
+    requestAnimationFrame(tick)
+  }
+
+  // Atkinson error diffusion: crisp, and it leaves highlights clean. Returns ink dots in reveal
+  // order: dark areas first, with some noise so the image develops rather than wipes in.
+  function dither(img: HTMLImageElement, w: number, h: number) {
+    const read = new OffscreenCanvas(w, h).getContext('2d')!
+    read.imageSmoothingQuality = 'high'
+    read.drawImage(img, 0, 0, w, h)
+    const tone = read.getImageData(0, 0, w, h).data
+    const buf = new Float32Array(w * h)
+    for (let i = 0; i < w * h; i++) buf[i] = tone[i * 4] / 255
+    const dots: { x: number; y: number; at: number }[] = []
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x, old = buf[i], ink = old < .5, err = (old - (ink ? 0 : 1)) / 8
+      for (const [dx, dy] of [[1, 0], [2, 0], [-1, 1], [0, 1], [1, 1], [0, 2]]) {
+        const nx = x + dx, ny = y + dy
+        if (nx >= 0 && nx < w && ny < h) buf[ny * w + nx] += err
+      }
+      if (ink) dots.push({ x, y, at: .75 * (tone[i * 4] / 255) + .25 * Math.random() })
+    }
+    return dots.sort((a, b) => a.at - b.at)
+  }
+</script>
+
+<style>
+  .dither { display: block; width: 100%; height: auto; color: var(--aperio-brand) }
+</style>

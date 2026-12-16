@@ -1,9 +1,17 @@
+---
+import { Menu, Search } from 'lucide'
+---
+
 <figure id="demo" lang="de-CH" aria-label="Fiktiver Zeitungsartikel">
   <article>
     <div class="masthead">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20" /></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        {Menu.map(([Element, attributes]) => <Element {...attributes} />)}
+      </svg>
       <img src="/aperio/demo/neue-alpenzeitung.svg" alt="Neue Alpenzeitung" width="14507" height="1937" />
-      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5" /><path d="m16 16 6 6" /></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        {Search.map(([Element, attributes]) => <Element {...attributes} />)}
+      </svg>
     </div>
     <div class="dateline"><strong>Schweiz</strong><span lang="en">Example</span></div>
     <h2>Der letzte Zug fährt wieder nach Mitternacht</h2>

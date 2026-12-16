@@ -3,14 +3,14 @@ import AperioLayout from '../../layouts/AperioLayout.astro'
 import { effectiveDate } from '../../aperio/content'
 const request = '/aperio/support/?topic=Privacy%20request#contact'
 ---
-<AperioLayout title="Privacy policy · Aperio" description="What Aperio reads, sends to Swissdox and stores in Chrome, how the waitlist and support enquiries are handled, and your rights.">
+<AperioLayout title="Privacy policy · Aperio" description="How Aperio handles extension data, waitlist and support enquiries, and optional tips through Stripe.">
   <h1>Privacy policy</h1>
-  <p class="label">Effective {effectiveDate} · Version 2</p>
+  <p class="label">Effective {effectiveDate} · Version 3</p>
 
   <h2>In short</h2>
   <ul>
     <li>Aperio works inside your Chrome. It sends searches and document requests only to Swissdox, through your own Swissdox access.</li>
-    <li>Pascal never receives your reading activity, article text, Swissdox login or tokens. The extension has no analytics and no ads.</li>
+    <li>Pascal never receives your reading activity, article text, Swissdox login or tokens. Your article count stays in Chrome. The extension has no ads.</li>
     <li>If you join the waitlist or contact support, Pascal receives what you enter in the form.</li>
   </ul>
 
@@ -21,12 +21,12 @@ const request = '/aperio/support/?topic=Privacy%20request#contact'
   <h2>What the extension reads</h2>
   <p>Aperio runs only on the <a href="/aperio/#publications">supported newspaper sites</a> and on Swissdox Essentials. It does not read other sites, your other tabs or your browsing history.</p>
   <p>On a supported newspaper site, Aperio checks the current page for an article and a paywall. It reads the URL, article identifier, headline, publication time, authors and introductory text. It uses these details only to identify the article, compare search results and place the matching text on the page.</p>
-  <p>Automatic loading is on by default: when a paywall appears, Aperio searches Swissdox Essentials. In <strong>Ask first</strong> mode, it waits for your click. You can pause Aperio on one site or everywhere in the toolbar popup.</p>
+  <p>Until you activate Aperio in the toolbar, it does not read articles or Swissdox tokens, contact Swissdox or change news pages. <strong>Automatically</strong> is preselected. After activation, Aperio searches at a paywall and loads a confident match automatically. Choose <strong>Ask first</strong> to wait for your click before searching. Both modes can check institutional access when you open the activated popup. You can pause Aperio on one site or everywhere in the toolbar popup.</p>
 
   <h2>What goes to Swissdox</h2>
   <p>To find the article, Aperio sends Swissdox the publication codes, a time range and, when needed, up to five words from the headline. To show the article, it requests the full text by document ID. <strong>Each full-text request counts as a Swissdox document view.</strong></p>
   <p>Requests use HTTPS and your Swissdox session or your institution’s network access. Swissdox therefore receives your IP address and can link searches and document views to your account or institution. Swissdox AG processes these data under its own <a href="https://swissdox.ch/datenschutzerklaerung/">privacy policy</a>.</p>
-  <p>Aperio changes the request headers it sends to Swissdox so it can retrieve articles. This affects only Aperio’s own requests to Swissdox. It leaves requests from websites and other extensions unchanged.</p>
+  <p>Aperio removes the Origin header from its own requests to the Swissdox Essentials API because the API rejects the extension origin. This affects only Aperio’s own requests to Swissdox. It leaves requests from websites and other extensions unchanged.</p>
 
   <h2>What Aperio never does</h2>
   <p>Aperio sends no browsing history, article text, credentials or usage statistics to Pascal, Formspree, this website or anyone other than Swissdox. It does not sell or share data, use it for advertising or credit decisions, or let people read it. Aperio’s use of information complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
@@ -40,7 +40,8 @@ const request = '/aperio/support/?topic=Privacy%20request#contact'
       <tr><td>Institution name and network token, if Swissdox recognises your network</td><td>Session storage</td><td>Until Chrome closes; rechecked after at most 15 minutes of use</td></tr>
       <tr><td>Search results and article text</td><td>Session storage</td><td>Up to 24 hours, never beyond the browser session</td></tr>
       <tr><td>Temporary match choices (page URL, candidate IDs)</td><td>Session storage</td><td>Up to 15 minutes</td></tr>
-      <tr><td>Language, loading mode, paused sites</td><td>Local extension storage</td><td>Until you change them or remove Aperio</td></tr>
+      <tr><td>Number of articles displayed and whether you have seen the optional contribution prompt</td><td>Local extension storage</td><td>Reset the count in Settings. Disconnect keeps both values. Removing Aperio deletes both.</td></tr>
+      <tr><td>Activation, language, loading mode, paused sites</td><td>Local extension storage</td><td>Until you change them or remove Aperio</td></tr>
     </tbody>
   </table>
   <p>Aperio never asks for your Swissdox password. Personal sign-in takes priority over network access. Expired entries are removed when read or during cleanup. Chrome may clear session data sooner.</p>
@@ -53,6 +54,13 @@ const request = '/aperio/support/?topic=Privacy%20request#contact'
   <p><strong>Google Account address.</strong> Only when preparing your invitation does Pascal ask you to confirm the email address of your Google Account. It is shared with Google to give you access to the private Chrome Web Store listing.</p>
   <p><strong>Who processes it.</strong> <a href="https://formspree.io/legal/privacy-policy/">Formspree</a>, Inc. (USA) receives form submissions over HTTPS, filters spam, stores a copy and forwards it by email. Its service may also process technical information such as your IP address. Google LLC (USA) hosts Pascal’s mailbox through Gmail and manages the Chrome Web Store tester list.</p>
   <p><strong>How long.</strong> Pascal deletes Formspree copies within 14 days of receipt. He deletes email copies within 30 days after you leave the waitlist, after a decision not to invite you, after your beta participation ends, or after a support enquiry is closed. Your Google Account address is removed from the tester list when your participation ends; Google may keep its own records under its policies.</p>
+
+  <h2 id="contributions">Usage and voluntary contributions</h2>
+  <p>Settings shows how many times Aperio displayed an article, including cached displays. This count contains no titles, dates, sites or URLs. It is separate from Swissdox document views. Chrome remembers whether the optional contribution message has appeared so it won’t repeat. Neither value leaves your device.</p>
+  <p>Opening the contribution page is a website visit. Only if you continue to Stripe will Stripe receive your checkout request. The extension sends no reading data, account details or installation identifier with either link.</p>
+  <p>Stripe hosts Checkout and uses your contact, payment and device information to process your tip, prevent fraud and send receipts. Your card issuer, card network or other payment provider may also process the payment. Stripe may process data in the United States and other countries. Its <a href="https://stripe.com/en-ch/privacy">privacy policy</a> identifies the responsible Stripe entity and explains where it processes data, how long it keeps records and which safeguards apply to international transfers.</p>
+  <p>Pascal may see your name, email address, payment method, amount, date and transaction reference in Stripe to confirm payments, handle refunds and keep accounts. Stripe may show him the card brand and last four digits. You enter your full payment credentials directly in Stripe Checkout or with your payment provider. Pascal keeps accounting records required by Swiss law for ten years from the end of the financial year. Payment enquiries sent through the support form follow the <a href="#forms">support data policy</a> above. Removing Aperio leaves payment records in place.</p>
+  <p>For EU and EEA readers, the legal basis is the transaction you request (Art. 6(1)(b) GDPR) and Pascal’s legitimate interests in preventing fraud, resolving disputes and meeting Swiss accounting and tax obligations (Art. 6(1)(f) GDPR).</p>
 
   <h2>Visits to this website</h2>
   <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a> hosts this website and receives technical request data, including your IP address, to deliver pages and protect the service. On the live site, cookieless <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> measures page visits and performance. Form entries are never sent to analytics. The demo runs entirely in your browser.</p>

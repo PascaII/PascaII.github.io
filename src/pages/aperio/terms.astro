@@ -2,21 +2,29 @@
 import AperioLayout from '../../layouts/AperioLayout.astro'
 import licence from '../../../public/aperio/evaluation-licence.txt?raw'
 import { effectiveDate } from '../../aperio/content'
+import { paymentSupport } from '../../aperio/contributions'
 const [heading, ...paragraphs] = licence.trim().split(/\r?\n\r?\n/)
 ---
-<AperioLayout title="Private beta terms · Aperio" description="Eligibility, permitted use, document views, liability, the evaluation licence and how the Aperio private beta ends.">
-  <h1>Private beta terms</h1>
-  <p class="label">Effective {effectiveDate} · Version 2</p>
-  <p>These terms are an agreement between you and Pascal Bitterli, Zurich, Switzerland. They cover the Aperio waitlist, the private beta and the <a href="#licence">evaluation licence</a> below. You accept them when you confirm them before installing Aperio.</p>
+<AperioLayout title="Beta and payment terms · Aperio" description="Terms for the Aperio private beta and evaluation licence, plus payment and refund terms for optional tips.">
+  <h1>Beta and payment terms</h1>
+  <p class="label">Effective {effectiveDate} · Version 3</p>
+  <p>These terms are an agreement between you and Pascal Bitterli, Zurich, Switzerland. The <a href="#contributions">payment terms</a> apply when you leave a tip, including when you open Stripe Checkout directly. The private beta terms and <a href="#licence">evaluation licence</a> also apply if you join the beta and accept them before installing Aperio.</p>
+
+  <h2 id="operator">Imprint</h2>
+  <p>Pascal Bitterli develops Aperio and operates this website. <a href="/aperio/support/#contact">Contact Pascal</a> about the extension or <a href={paymentSupport}>get help with a payment</a>.</p>
+
+  <h2 id="contributions">Payment terms and refunds</h2>
+  <p>If you’ve used Aperio, you can thank Pascal Bitterli for his work with an optional one-time tip through Stripe. You choose the amount in Swiss francs before confirming it in Stripe Checkout. A tip gives you no licence, features, invitation priority, additional access, extension of the beta or Swissdox document views. Tips are independent of Swissdox and the publishers. Tips are not charitable donations and Pascal does not issue charitable donation receipts.</p>
+  <p>Tips are generally final. If you paid by mistake, such as paying twice or entering the wrong amount, <a href={paymentSupport}>request a refund</a> and Pascal will refund the mistaken payment. In your message, include the payment date and the reference from Stripe’s receipt, if available. Keep card details and payment credentials out of your message. Your statutory rights still apply. See <a href="/aperio/privacy/#contributions">payment privacy</a>.</p>
 
   <h2>About Aperio</h2>
   <p>Aperio is an independent Chrome extension. It is not affiliated with, endorsed by or sponsored by Swissdox AG or any participating publisher. You are responsible for ensuring that your use of Aperio complies with your Swissdox subscription and any applicable institutional policies.</p>
   <p>Swissdox and publisher names and trademarks belong to their respective owners and are used only to describe compatibility.</p>
 
   <h2>The beta</h2>
-  <p>The private beta is a free, time-limited evaluation for a small group of invited testers. Pascal will announce the end date by email at least 14 days in advance. He may extend the evaluation with a new build.</p>
-  <p>When the evaluation ends, the extension stops signing in to Swissdox, searching and changing news pages. The toolbar popup remains available for status, feedback and next steps. Your local data stays untouched until you remove the extension.</p>
-  <p>Aperio may later be offered under a paid licence, or not at all. You will be told before the beta ends. You will never be charged unless you sign up for a paid offer.</p>
+  <p>The private beta is a free evaluation for invited testers. There is no fixed end date. Pascal will give at least 14 days’ notice by email before ending the beta.</p>
+  <p>When the evaluation ends, your licence to use this beta ends. Disconnect Aperio and uninstall it from Chrome. An update may disable live features, but older installations may continue to run until removed.</p>
+  <p>A full version may be free, offered separately for a fee or never released. You will never be charged for the beta. Any purchase requires your explicit agreement.</p>
 
   <h2>Who can join</h2>
   <p>You must be at least 18, use Google Chrome on a desktop computer and have authorised access to Swissdox Essentials through your own account or a participating institution. Check that your Swissdox agreement and your institution’s rules allow your intended use, including automated searches and reading articles on the newspaper page. Aperio uses only the access you already have; it does not grant or verify access rights.</p>
@@ -27,7 +35,7 @@ const [heading, ...paragraphs] = licence.trim().split(/\r?\n\r?\n/)
   <p>Use Aperio only for your own permitted reading. Swissdox, institutional and publisher terms continue to apply, and you are responsible for following them. Aperio gives you no rights to any article. Do not share credentials, collect articles in bulk or redistribute article text.</p>
 
   <h2>Document views and costs</h2>
-  <p>Every full-text request counts as a Swissdox document view, including automatic ones. Choose <strong>Ask first</strong> in Settings to decide before each search. The beta does not pay for or refund your Swissdox access or document views.</p>
+  <p>Every full-text request counts as a Swissdox document view, including automatic ones. Automatic loading is preselected. Choose <strong>Ask first</strong> to decide before each search. The beta does not pay for or refund your Swissdox access or document views.</p>
 
   <h2>No warranty</h2>
   <p>Aperio is pre-release software provided “as is”. Matches can be missing, delayed or wrong, and a print edition can differ from the online article. Check the source before relying on a passage; select <strong>Original</strong> to restore the newspaper page. Pascal may change, suspend or remove features and supported publications at any time.</p>

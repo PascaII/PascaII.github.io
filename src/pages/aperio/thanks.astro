@@ -1,0 +1,33 @@
+---
+// Use the public URL without payment details as the Stripe Payment Link return destination.
+import AperioLayout from '../../layouts/AperioLayout.astro'
+import Dither from '../../aperio/Dither.astro'
+import { paymentSupport } from '../../aperio/contributions'
+---
+<AperioLayout wide noindex title="Thank you · Aperio" description="A note from Pascal, the developer behind Aperio.">
+  <div class="thanks wrap">
+    <div>
+      <p class="label">Payment complete</p>
+      <h1>Thank you for supporting Aperio.</h1>
+      <p>Your help gives me more time to test fixes and keep Aperio working across Swiss newspapers. I really appreciate it.</p>
+      <p>– Pascal</p>
+      <p class="fine">Check Stripe’s receipt for payment confirmation. <a href={paymentSupport}>Contact me</a> if you need help. See <a href="/aperio/terms/#contributions">terms and refunds</a>.</p>
+      <a class="button ghost cta" href="/aperio/">Back to Aperio</a>
+    </div>
+    <div class="art">
+      <Dither src="/aperio/thanks/hands.webp" ratio={640 / 446} />
+    </div>
+  </div>
+</AperioLayout>
+
+<style>
+  .thanks {
+    display: grid; grid-template-columns: minmax(0, 28rem) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center; margin-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem); line-height: 1.65;
+  }
+  h1 { margin-block: 1rem 1.5rem; font-size: clamp(2.5rem, 5vw, 3.8rem) }
+  .art { justify-self: end; width: min(100%, 46rem) }
+  @media (max-width: 860px) {
+    .thanks { grid-template-columns: 1fr; max-width: 36rem }
+  }
+</style>

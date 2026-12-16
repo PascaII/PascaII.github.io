@@ -1,0 +1,23 @@
+---
+import AperioLayout from '../../layouts/AperioLayout.astro'
+import Heart from '../../aperio/Heart.astro'
+import PaymentMethods from '../../aperio/PaymentMethods.astro'
+import Updates from '../../aperio/Updates.astro'
+import { checkout } from '../../aperio/contributions'
+---
+<AperioLayout title="Leave a tip · Aperio" description="Thank Pascal for maintaining Aperio with an optional one-time tip.">
+  <p class="label">Independent development</p>
+  <h1 class="tip-title">Leave a tip</h1>
+  <p>I’m Pascal, the developer behind Aperio. I test changes to newspaper sites, fix broken matches and add publications in my spare time. If Aperio has helped you read the news, you can thank me with a one-time tip.</p>
+  {!checkout && <p>Tips are currently closed. You can still help by <a href="/aperio/support/#contact">sharing feedback</a>.</p>}
+  <p class="fine"><a href="/aperio/terms/#contributions">Payment terms and refunds</a> · <a href="/aperio/privacy/#contributions">Payment privacy</a></p>
+  {checkout && <>
+    <a class="button cta" href={checkout} rel="noreferrer"><Heart /> Choose an amount on Stripe</a>
+    <ul class="fine assurances">
+      <li><PaymentMethods /></li>
+      <li>Paid through Stripe · One payment in CHF · No account needed</li>
+      <li>Tips don’t affect invitations, access or the length of the beta. Swissdox document costs still apply.</li>
+    </ul>
+  </>}
+  <Updates heading="What tips pay for" />
+</AperioLayout>

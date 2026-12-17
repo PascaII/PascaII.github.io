@@ -33,7 +33,7 @@ export const updates: [date: string, site: string, change: string, kind: 'New' |
 ]
 
 export const topics = ['Feedback', 'Incorrect match', 'Suggest a publication', 'Institutional pilot', 'Privacy request', 'Technical support', 'Payments and refunds']
-export const effectiveDate = '16 December 2026'
+export const effectiveDate = '17 December 2026'
 
 // Only public form IDs belong here. Disable intake in Formspree to pause submissions.
 export const forms = {

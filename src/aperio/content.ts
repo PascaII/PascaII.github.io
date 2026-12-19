@@ -25,7 +25,7 @@ export const questions = [
 // Newest first. Shown next to the tip ask as proof of upkeep; keep it to recent, reader-visible changes.
 export const updates: [date: string, site: string, change: string, kind: 'New' | 'Fixed' | 'Improved'][] = [
   ['2026-12-19', 'Aperio', 'a welcome tab guides new readers through setup', 'Improved'],
-  ['2026-12-19', 'Neue Zürcher Zeitung', 'rolling news matches the current update', 'Fixed'],
+  ['2026-12-19', 'Neue Zürcher Zeitung', 'rolling news matches the update', 'Fixed'],
   ['2026-12-13', 'Neue Zürcher Zeitung', 'more article formats matched', 'Improved'],
   ['2026-12-13', 'St. Galler Tagblatt', 'now supported', 'New'],
   ['2026-12-13', 'Le Temps', 'now supported', 'New'],

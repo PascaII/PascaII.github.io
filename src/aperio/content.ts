@@ -11,6 +11,7 @@ export const publications = [
   ['Südostschweiz', 'suedostschweiz.ch'],
   ['Die Weltwoche', 'weltwoche.ch'],
   ['Le Temps', 'letemps.ch'],
+  ['Blick', 'blick.ch'],
 ]
 
 export const questions = [
@@ -24,6 +25,8 @@ export const questions = [
 
 // Newest first. Shown next to the tip ask as proof of upkeep; keep it to recent, reader-visible changes.
 export const updates: [date: string, site: string, change: string, kind: 'New' | 'Fixed' | 'Improved'][] = [
+  ['2026-12-24', 'Blick', 'now supported', 'New'],
+  ['2026-12-24', 'Aperio', 'Swissdox sign-in works again', 'Fixed'],
   ['2026-12-20', 'Aperio', 'experimental Android support with touch-friendly controls', 'New'],
   ['2026-12-20', 'Aperio', 'stray words and punctuation from multi-author bylines removed', 'Fixed'],
   ['2026-12-19', 'Aperio', 'a welcome tab guides new readers through setup', 'Improved'],

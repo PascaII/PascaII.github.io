@@ -26,7 +26,7 @@ const request = '/aperio/support/?topic=Privacy%20request#contact'
   <h2>What goes to Swissdox</h2>
   <p>To find the article, Aperio sends Swissdox the publication codes, a time range and, when needed, up to five words from the headline. To show the article, it requests the full text by document ID. <strong>Each full-text request counts as a Swissdox document view.</strong></p>
   <p>Requests use HTTPS and your Swissdox session or your institution’s network access. Swissdox therefore receives your IP address and can link searches and document views to your account or institution. Swissdox AG processes these data under its own <a href="https://swissdox.ch/datenschutzerklaerung/">privacy policy</a>.</p>
-  <p>Aperio removes the Origin header from its own requests to the Swissdox Essentials API because the API rejects the extension origin. This affects only Aperio’s own requests to Swissdox. It leaves requests from websites and other extensions unchanged.</p>
+  <p>Aperio removes the Origin header from its own requests to the Swissdox Essentials API and login server because both reject the extension origin. This affects only Aperio’s own requests to Swissdox. It leaves requests from websites and other extensions unchanged.</p>
 
   <h2>What Aperio never does</h2>
   <p>Aperio sends no browsing history, article text, credentials or usage statistics to Pascal, Formspree, this website or anyone other than Swissdox. It does not sell or share data, use it for advertising or credit decisions, or let people read it. Aperio’s use of information complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
